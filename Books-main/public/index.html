@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Books Marginalia</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>READING JOURNAL &nbsp; / &nbsp; PERSONAL ARCHIVE</small>
+          <h1>Books Marginalia</h1>
+          <div id="stats"></div>
+        </div>
+        <button class="primary" id="add">+ New annotation</button>
+      </header>
+
+      <form id="filters">
+        <label
+          >Search<input
+            type="search"
+            name="search"
+            placeholder="Book, author, passage or tag"
+        /></label>
+        <label
+          >Genre<select name="genre">
+            <option value="">All genres</option>
+          </select></label
+        >
+        <label
+          >Sort by<select name="sort">
+            <option value="createdAt">Date added</option>
+            <option value="bookTitle">Book title</option>
+            <option value="author">Author</option>
+            <option value="page">Book page</option>
+          </select></label
+        >
+        <label
+          >Order<select name="order">
+            <option value="desc">Descending</option>
+            <option value="asc">Ascending</option>
+          </select></label
+        >
+        <label
+          >Per page<select name="limit">
+            <option>6</option>
+            <option>3</option>
+            <option>12</option>
+          </select></label
+        >
+        <button>Apply</button><button type="reset">Reset</button>
+      </form>
+      <div id="status" role="status"></div>
+
+      <h2 class="section-title">Book catalogue</h2>
+      <section id="bookCatalog" aria-label="Book catalogue"></section>
+
+      <h2 class="section-title">Reading notes</h2>
+      <section id="cards"></section>
+
+      <footer>
+        <button id="prev">← Previous</button><span id="current"></span
+        ><button id="next">Next →</button>
+      </footer>
+    </main>
+
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <h2></h2>
+      <div id="detail"></div>
+
+      <form id="editor">
+        <label class="wide">Book<select name="bookId" id="bookSelect" required><option value="">Loading books…</option></select></label>
+        <label>Page<input type="number" min="1" name="page" required /></label>
+        <label class="wide">Passage<textarea name="quote" required></textarea></label>
+        <label class="wide"
+          >Margin note<textarea name="note" required></textarea>
+        </label>
+        <label>Tags (comma separated)<input name="tags" /></label>
+        <label><input type="checkbox" name="isFavorite" /> Favorite</label>
+        <button class="primary wide">Save annotation</button>
+      </form>
+      <p id="error" role="alert"></p>
+    </dialog>
+  </body>
+</html>
